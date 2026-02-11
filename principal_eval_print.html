@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نموذج تقييم أداء مدير المدرسة</title>
+  <!-- Link to the matching CSS file -->
+  <link rel="stylesheet" href="principal_eval_print.css">
+</head>
+<body>
+  <!-- Buttons outside paper template -->
+  <div class="no-print">
+    <div class="print-options">
+      <button class="btn" onclick="window.location.href='index.html'">🔄 العودة للنموذج</button>
+      <button class="btn" onclick="window.print()">🖨️ طباعة</button>
+    </div>
+  </div>
+  
+  <div class="page-shell">
+    <div class="a4-wrapper">
+      <!-- Page header with ministry lines and logo -->
+      <div class="page-header">
+        <div class="header-logo-row">
+          <div class="header-lines">
+            <div>المملكة العربية السعودية</div>
+            <div>وزارة التعليم</div>
+            <div id="eduAdminLine">الإدارة العامة للتعليم بمنطقة مكة المكرمة</div>
+            <div>الشؤون التعليمية / إدارة أداء التعليم</div>
+            <div>قسم الإدارة المدرسية</div>
+          </div>
+
+          <div class="header-logo">
+            <img src="logo.png" class="header-logo-img">
+          </div>
+        </div>
+
+        <h5 class="page-header-title">
+          نموذج تقييم أداء مدير المدرسة
+        </h5>
+      </div>
+      <!-- Visit metadata -->
+      <div class="section-box">
+        <table class="meta-table">
+          <tr>
+            <th>رقم الزيارة</th><td id="visitNo"></td>
+            <th>اسم المدرسة</th><td id="schoolName" class="wide-field"></td>
+            <th>المرحلة</th><td id="schoolStage"></td>
+            <th>التاريخ</th><td id="visitDate"></td>
+          </tr>
+        </table>
+      </div>
+      <!-- Evaluation criteria table -->
+      <div class="section-box">
+        <table class="criteria-table">
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>عنصر التقييم</th>
+              <th>الوزن (%)</th>
+              <th>١</th><th>٢</th><th>٣</th><th>٤</th><th>٥</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody id="criteriaBody">
+            <!-- Rows will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <!-- Final result table -->
+      <div class="section-box">
+        <table class="result-table">
+          <tr>
+            <th>الدرجة النهائية من 5</th><td id="overallScore5Display">—</td>
+            <th>الدرجة النهائية من 100</th><td id="overallScore100Display">—</td>
+            <th>التقدير اللفظي</th><td id="overallTextDisplay">—</td>
+          </tr>
+        </table>
+        <div class="footer-note">5 مثالي – 4 تخطى التوقعات – 3 وافق التوقعات – 2 بحاجة إلى تطوير – 1 غير مرضي</div>
+      </div>
+      <!-- Signature and notes section -->
+      <div class="section-box">
+        <table class="sign-table">
+          <tr>
+            <th id="supervisorLabel">اسم مشرف الإدارة المدرسية</th><td id="supervisorName" class="wide-field"></td>
+            <th>التاريخ</th><td id="signDate"></td>
+            <th>التوقيع</th><td></td>
+          </tr>
+          <tr>
+            <th id="principalLabel">اسم مدير المدرسة</th><td id="principalName" class="wide-field"></td>
+            <th>التاريخ</th><td id="signDate2"></td>
+            <th>التوقيع</th><td></td>
+          </tr>
+        </table>
+        <ul class="notes-list">
+          <li>الأصل لمشرف الإدارة المدرسية</li>
+          <li>الصورة لمدير المدرسة</li>
+        </ul>
+      </div>
+      <div class="page-footer">نموذج تقييم أداء مدير/مديرة المدرسة</div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Load and populate print data from localStorage
+     */
+    function loadPrintData() {
+      try {
+        // Read data from localStorage
+        const savedData = localStorage.getItem("principalEvalData");
+        if (!savedData) {
+          console.warn("لا توجد بيانات محفوظة للطباعة");
+          return;
+        }
+
+        const data = JSON.parse(savedData);
+
+        // Populate visit metadata
+        const visitNoEl = document.getElementById("visitNo");
+        const schoolNameEl = document.getElementById("schoolName");
+        const schoolStageEl = document.getElementById("schoolStage");
+        const visitDateEl = document.getElementById("visitDate");
+        const eduAdminLineEl = document.getElementById("eduAdminLine");
+
+        if (visitNoEl) visitNoEl.textContent = data.visitNo || "";
+        if (schoolNameEl) schoolNameEl.textContent = data.schoolName || "";
+        if (schoolStageEl) schoolStageEl.textContent = data.schoolStage || "";
+        if (visitDateEl) visitDateEl.textContent = data.visitDate || "";
+        if (eduAdminLineEl) eduAdminLineEl.textContent = data.eduAdminLine || "";
+
+        // Populate signature section
+        const supervisorNameEl = document.getElementById("supervisorName");
+        const principalNameEl = document.getElementById("principalName");
+        const supervisorLabelEl = document.getElementById("supervisorLabel");
+        const principalLabelEl = document.getElementById("principalLabel");
+        const signDateEl = document.getElementById("signDate");
+        const signDate2El = document.getElementById("signDate2");
+
+        if (supervisorNameEl) supervisorNameEl.textContent = data.supervisorName || "";
+        if (principalNameEl) principalNameEl.textContent = data.principalName || "";
+        if (signDateEl) signDateEl.textContent = data.visitDate || "";
+        if (signDate2El) signDate2El.textContent = data.visitDate || "";
+
+        // Update labels based on gender
+        if (data.genderType === "female") {
+          if (supervisorLabelEl) supervisorLabelEl.textContent = "اسم مشرفة الإدارة المدرسية";
+          if (principalLabelEl) principalLabelEl.textContent = "اسم مديرة المدرسة";
+        } else {
+          if (supervisorLabelEl) supervisorLabelEl.textContent = "اسم مشرف الإدارة المدرسية";
+          if (principalLabelEl) principalLabelEl.textContent = "اسم مدير المدرسة";
+        }
+
+        // Populate final scores
+        const overallScore5El = document.getElementById("overallScore5Display");
+        const overallScore100El = document.getElementById("overallScore100Display");
+        const overallTextEl = document.getElementById("overallTextDisplay");
+
+        if (overallScore5El) overallScore5El.textContent = data.overallScore5 || "—";
+        if (overallScore100El) overallScore100El.textContent = data.overallScore100 || "—";
+        if (overallTextEl) overallTextEl.textContent = data.overallText || "—";
+
+        // Populate criteria table
+        const criteriaBody = document.getElementById("criteriaBody");
+        if (criteriaBody && data.criteria && Array.isArray(data.criteria)) {
+          criteriaBody.innerHTML = "";
+
+          data.criteria.forEach((crit, index) => {
+            const rowIndex = index + 1;
+            const tr = document.createElement("tr");
+
+            // Create rating cells (1-5)
+            const ratingCells = [1, 2, 3, 4, 5].map(rating => {
+              const isSelected = crit.selectedRating === String(rating);
+              return `<td>${isSelected ? "✔" : ""}</td>`;
+            }).join("");
+
+            tr.innerHTML = `
+              <td>${rowIndex}</td>
+              <td>${crit.text || ""}</td>
+              <td>${crit.weight || ""}%</td>
+              ${ratingCells}
+              <td>${crit.score || ""}</td>
+            `;
+
+            criteriaBody.appendChild(tr);
+          });
+        }
+
+        // Auto-trigger print dialog after a short delay to ensure DOM is ready
+        setTimeout(() => {
+          window.print();
+        }, 500);
+
+      } catch (error) {
+        console.error("خطأ في تحميل بيانات الطباعة:", error);
+        alert("حدث خطأ أثناء تحميل البيانات للطباعة.");
+      }
+    }
+
+    // Load data when page loads
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadPrintData);
+    } else {
+      loadPrintData();
+    }
+  </script>
+</body>
+</html>

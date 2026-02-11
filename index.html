@@ -1,0 +1,1812 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+
+  <title>نموذج تقييم أداء مدير المدرسة – صفحة الإدخال</title>
+
+  <!-- وصف لمحركات البحث -->
+  <meta name="description" content="نموذج رسمي لإدخال بيانات تقييم أداء مدير المدرسة وفق المعايير المعتمدة – صفحة إدخال البيانات.">
+
+  <!-- Open Graph (لمعاينات واتساب وفيسبوك وغيرها) -->
+  <meta property="og:title" content="نموذج تقييم أداء مدير المدرسة – صفحة الإدخال">
+  <meta property="og:description" content="نموذج رسمي لإدخال بيانات تقييم أداء مدير المدرسة وفق المعايير المعتمدة – صفحة إدخال البيانات.">
+  <meta property="og:site_name" content="أدوات تعليمية مساندة">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:url" content="https://edu-tools.great-site.net/princ_eval/princ_eval.php">
+
+  <!-- Twitter Card (اختياري لكن مفيد) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="نموذج تقييم أداء مدير المدرسة – صفحة الإدخال">
+  <meta name="twitter:description" content="نموذج رسمي لإدخال بيانات تقييم أداء مدير المدرسة وفق المعايير المعتمدة – صفحة إدخال البيانات.">
+
+  <!-- الخطوط المحلية -->
+  <link rel="stylesheet" href="fonts.css">
+  <!-- Bootstrap RTL محلي -->
+  <link rel="stylesheet" href="bootstrap.rtl.min.css">
+  <!-- تنسيقات صفحة الإدخال -->
+  <link rel="stylesheet" href="princ_eval.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="a4-wrapper">
+
+      <!-- رأس الصفحة -->
+      <div class="page-header">
+        <!-- <table class="header-table mb-2"> -->
+            <table class="header-table header-preview mb-2">
+
+          <tbody><tr>
+            <td style="width: 40%;">
+              <div class="header-lines">
+                <div>المملكة العربية السعودية</div>
+                <div>وزارة التعليم</div>
+                <div>
+                  <input type="text" id="eduAdminLine" class="header-edit-input" value="الإدارة العامة للتعليم بمنطقة الرياض" style="width: 100%; text-align: center; border: none;">
+                </div>
+                <div>الشؤون التعليمية / إدارة أداء التعليم</div>
+                <div>قسم الإدارة المدرسية</div>
+              </div>
+            </td>
+            <td style="width: 20%; text-align: center; vertical-align: middle;">
+  <img src="logo.png" alt="logo" class="header-logo">
+</td>
+
+            <td style="width: 40%;">
+              <div class="header-credits">
+                <span class="credits-role">تصميم مشرفة الإدارة المدرسية</span><br>
+                <span class="credits-name">المشرفة أسماء الباتلي</span><br>
+              
+                <span class="credits-role" style="font-size:0.65rem;">فكرة مشرف الإدارة المدرسية</span><br>
+                <span class="credits-name" style="font-size:0.65rem;">الأستاذ غازي بن محمد الجهني</span><br>
+                
+</div>
+
+
+
+            </td>
+          </tr>
+        </tbody></table>
+
+        <h5 class="text-center mb-0" style="font-size: 1rem; font-weight: 600;">
+          نموذج تقييم أداء مدير المدرسة – صفحة الإدخال
+        </h5>
+      </div>
+
+      <!-- كرت بيانات الزيارة (يشمل المشرف والمدير والنوع) -->
+      <!-- 
+      <div class="card section-card">
+        <div class="section-card-header">
+          بيانات الزيارة
+        </div>
+         -->
+        <div class="section-card-header position-relative text-center">
+
+<button type="button" class="btn btn-sm btn-warning position-absolute" style="left: 0.75rem; top: 50%; transform: translateY(-50%);" data-bs-toggle="tooltip" data-bs-placement="right" title="سيتم حذف المدخلات المخزّنة بالكامل" onclick="openClearConfirmModal()">
+  مسح البيانات
+</button>
+
+  <span class="fw-bold">بيانات الزيارة</span>
+</div>
+
+
+        <div class="section-card-body">
+          <div class="row g-2">
+            <!-- الصف الأول -->
+            <div class="col-6 col-md-2">
+              <label for="visitNo" class="form-label">رقم الزيارة</label>
+              <input type="text" id="visitNo" maxlength="2" class="form-control form-control-sm text-center">
+            </div>
+
+            <div class="col-12 col-md-5">
+              <label for="schoolName" class="form-label">اسم المدرسة</label>
+              <input type="text" id="schoolName" class="form-control form-control-sm text-center">
+            </div>
+
+            <div class="col-6 col-md-2">
+              <label for="genderType" class="form-label">النوع</label>
+              <select id="genderType" class="form-select form-select-sm text-center">
+                <option value="male" selected="">بنين</option>
+                <option value="female">بنات</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label for="schoolStage" class="form-label">المرحلة</label>
+              <select id="schoolStage" class="form-select form-select-sm text-center">
+                <option value="">اختر المرحلة</option>
+                <option value="ابتدائية">طفولة مبكرة</option>
+                <option value="ابتدائية">ابتدائية</option>
+                <option value="متوسطة">متوسطة</option>
+                <option value="ثانوية">ثانوية</option>
+              </select>
+            </div>
+
+            <!-- الصف الثاني -->
+            <div class="col-6 col-md-2">
+              <label for="visitDatePicker" class="form-label">التاريخ (ميلادي)</label>
+              <input type="date" id="visitDatePicker" class="form-control form-control-sm text-center">
+            </div>
+
+            <div class="col-6 col-md-2">
+              <label for="visitDate" class="form-label">التاريخ (هجري)</label>
+              <input type="text" id="visitDate" class="form-control form-control-sm text-center" placeholder="يتم التحويل تلقائياً" readonly="">
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="supervisorName" id="supervisorLabel" class="form-label">اسم مشرف الإدارة المدرسية</label>
+              <input type="text" id="supervisorName" class="form-control form-control-sm text-center" placeholder="اكتب الاسم">
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="principalName" id="principalLabel" class="form-label">اسم مدير المدرسة</label>
+              <input type="text" id="principalName" class="form-control form-control-sm text-center" placeholder="اكتب الاسم">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- كرت النتيجة النهائية -->
+      <div class="card section-card">
+        <div class="section-card-header">
+          النتيجة النهائية
+        </div>
+        <div class="section-card-body">
+
+          <!-- شريط الملخص + تطبيق درجة واحدة + النتيجة -->
+          <div class="criteria-summary-card">
+            <div class="row g-2 align-items-center">
+              <div class="col-12 col-md-3">
+                <label for="applyAllScore" class="form-label mb-1">
+                  تطبيق درجة واحدة على جميع العناصر
+                </label>
+                <select id="applyAllScore" class="form-select form-select-sm text-center">
+                  <option value="">— لا شيء —</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+
+              <div class="col-6 col-md-3 text-center">
+                <div class="result-box-label mb-1">الدرجة النهائية من 5</div>
+                <span id="overallScore5Display" class="result-value border rounded px-2 py-1 bg-white">—</span>
+              </div>
+
+              <div class="col-6 col-md-3 text-center">
+                <div class="result-box-label mb-1">الدرجة النهائية من 100</div>
+                <span id="overallScore100Display" class="result-value border rounded px-2 py-1 bg-white">—</span>
+              </div>
+
+              <div class="col-12 col-md-3 text-center">
+                <div class="result-box-label mb-1">التقدير اللفظي</div>
+                <span id="overallTextView" class="result-value border rounded px-2 py-1 bg-white w-auto">—</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- كرت جدول التقييم فقط -->
+      <div class="card section-card criteria-card">
+        <div class="section-card-header">
+          جدول التقييم
+        </div>
+
+        <div class="section-card-body">
+          <div class="criteria-table-container table-responsive">
+            <table class="table table-bordered criteria-table mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 4%;">م</th>
+                  <th class="text-start" style="width: 40%;">عنصر التقييم</th>
+                  <th style="width: 8%;">الوزن (%)</th>
+                  <th style="width: 6%;">1</th>
+                  <th style="width: 6%;">2</th>
+                  <th style="width: 6%;">3</th>
+                  <th style="width: 6%;">4</th>
+                  <th style="width: 6%;">5</th>
+                  <th style="width: 10%;">الدرجة</th>
+                </tr>
+              </thead>
+              <tbody id="criteriaBody"><tr data-crit-id="1" class="criterion-row">
+          <td>1</td>
+          <td class="text-start criterion-label" data-crit-id="1" style="cursor: pointer;">
+            أداء الواجبات الوظيفية
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_0" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_0" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_0" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_0" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_0" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_0" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="2" class="criterion-row">
+          <td>2</td>
+          <td class="text-start criterion-label" data-crit-id="2" style="cursor: pointer;">
+            التفاعل مع المجتمع المحلي
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_1" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_1" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_1" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_1" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_1" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_1" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="3" class="criterion-row">
+          <td>3</td>
+          <td class="text-start criterion-label" data-crit-id="3" style="cursor: pointer;">
+            التفاعل مع أولياء الأمور
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_2" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_2" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_2" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_2" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_2" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_2" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="4" class="criterion-row">
+          <td>4</td>
+          <td class="text-start criterion-label" data-crit-id="4" style="cursor: pointer;">
+            مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_3" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_3" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_3" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_3" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_3" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_3" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="5" class="criterion-row">
+          <td>5</td>
+          <td class="text-start criterion-label" data-crit-id="5" style="cursor: pointer;">
+            يدعم ويشارك في المبادرات النوعية
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_4" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_4" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_4" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_4" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_4" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_4" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="6" class="criterion-row">
+          <td>6</td>
+          <td class="text-start criterion-label" data-crit-id="6" style="cursor: pointer;">
+            يتخذ إجراءات تربوية تحقق الانضباط المدرسي
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_5" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_5" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_5" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_5" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_5" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_5" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="7" class="criterion-row">
+          <td>7</td>
+          <td class="text-start criterion-label" data-crit-id="7" style="cursor: pointer;">
+            يدير الموارد في المدرسة بكفاءة
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_6" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_6" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_6" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_6" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_6" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_6" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="8" class="criterion-row">
+          <td>8</td>
+          <td class="text-start criterion-label" data-crit-id="8" style="cursor: pointer;">
+            يعد خطة للتطوير المهني
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_7" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_7" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_7" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_7" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_7" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_7" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="9" class="criterion-row">
+          <td>9</td>
+          <td class="text-start criterion-label" data-crit-id="9" style="cursor: pointer;">
+            يقدم التغذية الراجعة ويتابع تحقق مؤشرات الأداء الوظيفي
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_8" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_8" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_8" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_8" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_8" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_8" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="10" class="criterion-row">
+          <td>10</td>
+          <td class="text-start criterion-label" data-crit-id="10" style="cursor: pointer;">
+            يدعم تنفيذ برامج التطوير المهني
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_9" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_9" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_9" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_9" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_9" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_9" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="11" class="criterion-row">
+          <td>11</td>
+          <td class="text-start criterion-label" data-crit-id="11" style="cursor: pointer;">
+            يقيم أداء منسوبي المدرسة
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_10" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_10" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_10" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_10" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_10" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_10" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="12" class="criterion-row">
+          <td>12</td>
+          <td class="text-start criterion-label" data-crit-id="12" style="cursor: pointer;">
+            ينفذ إجراءات علمية لتحسين نتائج التعلم
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_11" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_11" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_11" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_11" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_11" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_11" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="13" class="criterion-row">
+          <td>13</td>
+          <td class="text-start criterion-label" data-crit-id="13" style="cursor: pointer;">
+            يعد الخطط المدرسية اللازمة
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_12" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_12" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_12" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_12" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_12" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_12" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="14" class="criterion-row">
+          <td>14</td>
+          <td class="text-start criterion-label" data-crit-id="14" style="cursor: pointer;">
+            يتابع تنفيذ الخطط المدرسية بمختلف أنواعها
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_13" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_13" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_13" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_13" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_13" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_13" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="15" class="criterion-row">
+          <td>15</td>
+          <td class="text-start criterion-label" data-crit-id="15" style="cursor: pointer;">
+            يساهم في تحسين مستوى أداء المدرسة
+          </td>
+          <td>10</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_14" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_14" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_14" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_14" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_14" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_14" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="16" class="criterion-row">
+          <td>16</td>
+          <td class="text-start criterion-label" data-crit-id="16" style="cursor: pointer;">
+            يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_15" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_15" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_15" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_15" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_15" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_15" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="17" class="criterion-row">
+          <td>17</td>
+          <td class="text-start criterion-label" data-crit-id="17" style="cursor: pointer;">
+            يتابع تعزيز السلوك الإيجابي للطلاب
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_16" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_16" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_16" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_16" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_16" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_16" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="18" class="criterion-row">
+          <td>18</td>
+          <td class="text-start criterion-label" data-crit-id="18" style="cursor: pointer;">
+            يهيئ بيئة مدرسية آمنة ومحفزة على التعلم
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_17" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_17" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_17" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_17" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_17" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_17" readonly="" tabindex="-1">
+          </td>
+        </tr><tr data-crit-id="19" class="criterion-row">
+          <td>19</td>
+          <td class="text-start criterion-label" data-crit-id="19" style="cursor: pointer;">
+            يوظف المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم
+          </td>
+          <td>5</td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_18" value="1" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_18" value="2" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_18" value="3" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_18" value="4" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+            <td class="rating-cell">
+              <input type="radio" name="crit_18" value="5" style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          
+          <td>
+            <input type="text" class="form-control form-control-sm text-center" id="critScore_18" readonly="" tabindex="-1">
+          </td>
+        </tr></tbody>
+            </table>
+          </div>
+
+          <div class="footer-note princ-legend text-center mt-2">
+            <span class="legend-item">
+              <span class="legend-circle">١</span> غير مرضي
+            </span>
+            <span class="legend-sep">–</span>
+            <span class="legend-item">
+              <span class="legend-circle">٢</span> بحاجة إلى تطوير
+            </span>
+            <span class="legend-sep">–</span>
+            <span class="legend-item">
+              <span class="legend-circle">٣</span> وافق التوقعات
+            </span>
+            <span class="legend-sep">–</span>
+            <span class="legend-item">
+              <span class="legend-circle">٤</span> تخطى التوقعات
+            </span>
+            <span class="legend-sep">–</span>
+            <span class="legend-item">
+              <span class="legend-circle">٥</span> مثالي
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- كرت الأزرار (بدون عنوان) -->
+      <div class="card section-card actions-card">
+        <div class="section-card-body">
+          <div class="form-actions">
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="btn btn-outline-success" onclick="saveDataAndOpenPrint()">
+                🖨️ حفظ وطباعة البيانات
+              </button>
+
+              <button type="button" class="btn btn-outline-danger" onclick="resetAllScores()">
+                ♻️ إعادة ضبط جميع الاختيارات
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الحقول المخفية للنتيجة الفعلية -->
+      <input type="hidden" id="overallScore5" value="">
+      <input type="hidden" id="overallScore100" value="">
+      <input type="hidden" id="overallText" value="">
+
+    </div>
+  
+
+  <!-- مودل التحذير -->
+  <div id="evalAlertBackdrop" class="eval-modal-backdrop">
+    <div class="eval-modal">
+      <div class="eval-modal-header">
+        تنبيه حول عناصر غير مقيمة
+      </div>
+      <div class="eval-modal-body">
+        <p class="mb-1">
+          لم يتم إدخال درجة لبعض عناصر التقييم التالية:
+        </p>
+        <ul id="evalAlertList"></ul>
+      </div>
+      <div class="eval-modal-footer d-flex justify-content-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary" onclick="closeEvalAlert()">
+          موافق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودل تأكيد مسح البيانات -->
+<div id="clearConfirmBackdrop" class="eval-modal-backdrop">
+  <div class="eval-modal">
+    <div class="eval-modal-header bg-danger text-white">
+      تأكيد مسح البيانات
+    </div>
+    <div class="eval-modal-body">
+      <p class="mb-2">
+        سيؤدي هذا الإجراء إلى مسح جميع البيانات المحفوظة في النموذج
+        (بيانات الزيارة + جدول التقييم) من هذه المتصفّح.
+      </p>
+      <p class="mb-0 fw-bold">
+        هل أنت متأكد أنك تريد متابعة عملية المسح؟
+      </p>
+    </div>
+    <div class="eval-modal-footer d-flex justify-content-center gap-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" onclick="closeClearConfirm()">
+        تراجع
+      </button>
+      <button type="button" class="btn btn-sm btn-danger fw-bold" onclick="confirmClearSavedData()">
+        نعم، مسح البيانات
+      </button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- مودل تفسير عنصر التقييم -->
+<!-- 
+  <div id="critHelpBackdrop" class="eval-modal-backdrop">
+    <div class="eval-modal crit-help-modal">
+      <div class="eval-modal-header">
+        <span>تفسير العنصر:</span>
+        <span id="critHelpTitleName" class="ms-1"></span>
+      </div>
+      <div class="eval-modal-body">
+        <p class="mb-1 fw-bold" id="critHelpName"></p>
+        <p class="mb-1 text-muted">
+          الوزن النسبي:
+          <span id="critHelpWeight"></span>
+        </p>
+        <hr class="my-2" />
+        <p id="critHelpExplanation" class="mb-0"></p>
+      </div>
+      <div class="eval-modal-footer">
+        <button type="button"
+                class="btn btn-sm btn-light"
+                onclick="closeCriterionHelp()">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+   -->
+  <!-- مودل تفسير عنصر التقييم (يتم تضمينه من ملف مستقل) -->
+  <div id="critHelpBackdrop" class="eval-modal-backdrop">
+    <div class="eval-modal crit-help-modal">
+      <div class="eval-modal-header">
+        <div class="d-flex w-100 justify-content-between align-items-center">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fw-semibold">تفسير العنصر:</span>
+            <span id="critHelpTitleName" class="fw-bold"></span>
+          </div>
+          <div class="small">
+            <span class="opacity-75">الوزن النسبي:</span>
+            <span id="critHelpWeightHeader" class="fw-semibold"></span>
+          </div>
+        </div>
+      </div>
+      <div class="eval-modal-body">
+        <p id="critHelpExplanation" class="mb-2"></p>
+        <hr class="my-2">
+        <div id="critHelpScaleContainer" class="crit-scale-container"></div>
+      </div>
+      <div class="eval-modal-footer">
+        <button type="button" class="btn btn-sm btn-light" onclick="closeCriterionHelp()">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS محلي -->
+  <script src="bootstrap.bundle.min.js"></script>
+
+  <!-- سكربت مودل التفسير + سلم التقدير -->
+  <script src="princ_eval_criteria_help.js"></script>
+
+  <!-- بيانات المعايير المضمنة محلياً -->
+  <script id="criteria-data" type="application/json">
+{
+  "criteria": [
+    {
+      "id": 1,
+      "text": "أداء الواجبات الوظيفية",
+      "weight": 5
+    },
+    {
+      "id": 2,
+      "text": "التفاعل مع المجتمع المحلي",
+      "weight": 5
+    },
+    {
+      "id": 3,
+      "text": "التفاعل مع أولياء الأمور",
+      "weight": 5
+    },
+    {
+      "id": 4,
+      "text": "مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة",
+      "weight": 5
+    },
+    {
+      "id": 5,
+      "text": "يدعم ويشارك في المبادرات النوعية",
+      "weight": 5
+    },
+    {
+      "id": 6,
+      "text": "يتخذ إجراءات تربوية تحقق الانضباط المدرسي",
+      "weight": 5
+    },
+    {
+      "id": 7,
+      "text": "يدير الموارد في المدرسة بكفاءة",
+      "weight": 5
+    },
+    {
+      "id": 8,
+      "text": "يعد خطة للتطوير المهني",
+      "weight": 5
+    },
+    {
+      "id": 9,
+      "text": "يقدم التغذية الراجعة ويتابع تحقق مؤشرات الأداء الوظيفي",
+      "weight": 5
+    },
+    {
+      "id": 10,
+      "text": "يدعم تنفيذ برامج التطوير المهني",
+      "weight": 5
+    },
+    {
+      "id": 11,
+      "text": "يقيم أداء منسوبي المدرسة",
+      "weight": 5
+    },
+    {
+      "id": 12,
+      "text": "ينفذ إجراءات علمية لتحسين نتائج التعلم",
+      "weight": 5
+    },
+    {
+      "id": 13,
+      "text": "يعد الخطط المدرسية اللازمة",
+      "weight": 5
+    },
+    {
+      "id": 14,
+      "text": "يتابع تنفيذ الخطط المدرسية بمختلف أنواعها",
+      "weight": 5
+    },
+    {
+      "id": 15,
+      "text": "يساهم في تحسين مستوى أداء المدرسة",
+      "weight": 10
+    },
+    {
+      "id": 16,
+      "text": "يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية",
+      "weight": 5
+    },
+    {
+      "id": 17,
+      "text": "يتابع تعزيز السلوك الإيجابي للطلاب",
+      "weight": 5
+    },
+    {
+      "id": 18,
+      "text": "يهيئ بيئة مدرسية آمنة ومحفزة على التعلم",
+      "weight": 5
+    },
+    {
+      "id": 19,
+      "text": "يوظف المنصات الرقمية وتطبيقاتها المعتمدة في دعم عمليات التعليم والتعلم",
+      "weight": 5
+    }
+  ],
+  "explanations": {
+    "1": "يطبق الأنظمة وقواعد السلوك الوظيفية وأخلاقيات بيئة التعلم، كما يعزز الانتماء والولاء للوطن، والقيم الوطنية، ويحافظ على خصوصية المعلومات المهنية وحماية البيانات والمعلومات التي تتعلق بالعمل أو الأنشطة المهنية من الوصول غير المصرح به والامتثال للقوانين واللوائح وسياسات وإجراءات العمل التي تتوافق مع القوانين واللوائح المحلية والدولية.",
+    "2": "المشاركة الفعالة في مجتمعات وشبكات التعليم تُسهم في تبادل المعرفة وتطوير المهارات المهنية وتعزيز أفضل الممارسات التعليمية. يشمل ذلك:\nالتعلم المستمر من خلال التطوير المهني وورش العمل، والدورات والمؤتمرات.\nالإسهام في التطوير: عبر الأبحاث تطوير المناهج، ودعم السياسات التعليمية.\nالتعاون والتواصل لبناء شبكات مهنية، تبادل الأفكار ومواجهة التحديات التعليمية.\nالإرشاد والتوجيه بدعم المعلمين الجدد ومشاركة الخبرات.\nالتفكير الذاتي: لتحسين الممارسات وبناء بيئة تعليمية تُعزز التعلم المستمر والتطوير.",
+    "3": "المساهمة في دعم وتحقيق بيئة تعليمية فعالة لتحسين التحصيل الدراسي للطلبة وتعزيز تجربتهم لدعم التطور التعليمي والشخصي لهم ويتضمن تفعيل قنوات اتصال فعالة مع أولياء الأمور لمناقشة تقدم الطلبة والتحديات التي قد تواجههم، وتشجيع أولياء الأمور على المشاركة في العملية التعليمية، مثل المساعدة في الواجبات المنزلية وتوفير بيئة داعمة، والتواصل المستمر. مع أولياء الأمور باستخدام أساليب إيجابية لمناقشة التقدم العلمي والاجتماعي للمتعلمين وخطط التطوير المستقبلية للطلبة وإيجاد حلول مشتركة، والاستجابة والاستماع إلى مخاوف أولياء الأمور والعمل بشكل تعاوني لمعالجتها.",
+    "4": "    ",
+    "5": "المبادرات التي تسهم في رفع مستوى الأداء التعليمي، وتحقق المستهدفات الاستراتيجية، وتحقيق تغيير إيجابي:\n  - يدعم ويشارك في التجارب والمشروعات في مجال تخصصه الإشرافي.\n  - يقوّم التجارب والمشروعات الواردة من المدارس.\n  - يعد تقارير حول التجارب والمشروعات القابلة للتطبيق في الميدان التربوي.\n  - يسهم في نشر التجارب والمشروعات المتميزة في الميدان.\n  - يوظف التقنية في التواصل، ومتابعة، ونشر التجارب، والمشروعات.\n  - يقترح البدائل لتحسين المنتج وتطويره.\n  - يبتكر حلول إبداعية ومبادرات إيجابية ومشاريع تربوية وفق منهجية علمية مقننة تساهم في الحد من الصعوبات والتحديات التي يواجهها الإشراف التربوي.\n",
+    "6": "",
+    "7": "",
+    "8": "التطوّر المهني:\n  - يدعم تنفيذ برامج التطور المهني للمستهدفين ويقيمها ويطورها.\n  - يساعد المعلمين على وضع أهداف واضحة لتطوير الأداء المهني المستمر وفق احتياجاتهم في ضوء المعايير المهنية، والمساعدة في وضع الخطط المناسبة لتحقيقها وتطبيقها من أجل تحسين أدائهم.\n  - يطور أداءه المهني على نحو مستمر.\n  - يحلل مخرجات تقييم الأداء للمعلمين ويحدد نقاط القوة وجوانب التطور في الجانب المهني من أجل تعزيز الإيجابيات ومعالجة القصور في الأداء.\n  - يضع خططاً للتطور بالمشاركة مع المعنيين بالميدان التعليمي.\n  - يشارك الجهة المختصة لترشيح المعلمين للالتحاق بالبرامج التدريبية.\n  - يقدم تغذية راجعة بناءة للمعلمين ويسهل عمليات توظيفها لتطوير أدائهم.\n  - يقوّم البرامج التدريبية ويقيس أثرها.\n  - يعد ملفات الإنجاز بنوعيها الورقي والإلكتروني، ويوظفها لمتابعة أداء المعلمين.",
+    "9": "يقدم التغذية الراجعة ويتابع تحقق مؤشرات الأداء الوظيفي:\nمراجعة أداء الفترة السابقة وقياس نسبة التقدم الذي أحرزه شاغل الوظيفة التعليمية ومناقشة التحديات والاتفاق على إجراءات تدعم تحقيق المستهدفات المطلوبة وإزالة المعوقات التي تواجهه وتعزيز السلوكيات الفعالة لتحقيق مؤشرات الأداء المطلوب منه.",
+    "10": "",
+    "11": "يقيّم أداء منسوبي المدرسة:\n  - يقوم أداء مرؤوسيه بأساليب علمية استناداً على مصادر التقويم الوظيفي وأدواته.\n  - ما تقوم به الجهة من إجراءات لتقييم أداء الموظف خلال فترة زمنية محددة بما يمكنها من اتخاذ القرارات المناسبة من ترقيات ومكافآت أو جزاءات على الموظف.\n  - يعرف المتطلبات المهارية لتقويم أداء المرؤوسين، وكيفية استخدامها.\n  - يستخدم أدوات متنوعة في عملية التقويم، ويوظف نتائجها في تطوير الأداء التعليمي.\n  - يلاحظ أداء المرؤوسين (تخطيطاً وتنفيذاً وتقويماً).\n  - يشجع المرؤوسين على ممارسة التقويم الذاتي وتوظيفه في تحسين الأداء المهني.\n  - يقوّم ممارسة المرؤوسين لعملية التقويم وتوظيفها لدعم عمليات التحسين المستمر لنواتج التعلم.",
+    "12": "ينفذ إجراءات علمية لتحسين نتائج التعلم:\nعملية منهجية تقوم على أسس علمية لقياس أداء المتعلمين وتصنيف مستوياتهم، وتفسير النتائج التي تساعد في توجيه القرار بهدف تقديم المعالجات التربوية، وتنمية معارفهم ومهاراتهم، وتطوير عمليات التعليم والتعلم والتواصل مع أولياء الأمور.",
+    "13": "الخطط المدرسية:\nيشارك في إعداد الخطط المدرسية وتنفيذ تلك الخطط من خلال إدارة الموارد والأنشطة وتوجيه الجهود نحو تحقيق استراتيجيات الوزارة، وتهيئة الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية من خلال توظيف المنصات الرقمية المعتمدة في الوزارة التي تدعم عمليات التعليم والتعلم، لتعزيز فاعلية المدرسة وتحسين الأداء التعليمي.",
+    "14": "",
+    "15": "",
+    "16": "",
+    "17": "",
+    "18": "يهيّئ بيئة مدرسية آمنة ومحفزة على التعلم:\nيسعى لتحقيق جودة عناصر الأمن والسلامة؛ لتمكين مجتمع المدرسة بمختلف فئاته من تحقيق الأهداف التعليمية والتوقعات العالية لنواتج التعلم المستهدفة لدى المتعلمين.",
+    "19": ""
+  },
+  "scales": {
+    "1": {
+      "1": "يُظهر الحد الأدنى للواجبات الوظيفية المطلوبة منه ويتأخر عن العمل بشكل مستمر ودون مبرر",
+      "2": "يُظهر التزاما محدودا للواجبات الوظيفية ويحتاج إلى توجيه متكرر ويتأخر عن العمل أحيانًا دون سبب واضح",
+      "3": "يُظهر التزاما جيدا للواجبات الوظيفية الأساسية ويؤديها ويظهر استعدادًا لتحمل المسؤوليات الإضافية بشكل غير منتظم، ويلتزم بمواعيد العمل معظم الوقت",
+      "4": "يلتزم بوضوح بالواجبات الوظيفية بشكل جيد ودون الحاجة إلى توجيه مستمر ويتحمل المهام الإضافية ويحرص على تحسين الأداء بشكل مستمر، ويلتزم بمواعيد العمل بشكل منتظم ولا يتأخر إلا لأسباب مبررة.",
+      "5": "يلتزم تمامًا ويُظهر احترافية عالية في أداء جميع الواجبات الوظيفية دون الحاجة إلى أي توجيه، ويُبادر بشكل استباقي إلى تحمل المسؤوليات الإضافية ويتولى المهام الأكثر تعقيدا، ودائم الالتزام بمواعيد العمل، ويكون حاضرا بشكل دائم قبل الوقت المطلوب"
+    },
+    "2": {
+      "1": "التعلم المستمر من خلال التطوير المهني وورش العمل، والدورات والمؤتمرات.",
+      "2": "الإسهام في التطوير: عبر الأبحاث تطوير المناهج، ودعم السياسات التعليمية.",
+      "3": "التعاون والتواصل لبناء شبكات مهنية، تبادل الأفكار ومواجهة التحديات التعليمية.",
+      "4": "الإرشاد والتوجيه بدعم المعلمين الجدد ومشاركة الخبرات.",
+      "5": "التفكير الذاتي: لتحسين الممارسات وبناء بيئة تعليمية تُعزز التعلم المستمر والتطوير."
+    },
+    "3": {
+      "1": "نادراً ما يشارك في أي نوع من التواصل مع أولياء الأمور",
+      "2": "يشارك في التواصل مع أولياء الأمور بشكل محدود عند الطلب، ويُقدم معلومات غير كافية حول أداء المتعلمين",
+      "3": "يشارك في التواصل مع أولياء الأمور عند الحاجة، يقدم معلومات كافية حول أداء المتعلمين",
+      "4": "يتواصل بانتظام مع أولياء الأمور، ويقدم معلومات كافية ومفيدة حول احتياجات وأداء المتعلمين ويستجيب لأسئلتهم ومخاوفهم بسرعة وفعالية.",
+      "5": "يبادر بالتواصل الدائم الفعال مع أولياء الأمور، ويقدم معلومات دقيقة وشاملة عن احتياجات وأداء المتعلمين تساهم بشكل استباقي في التطوير والتحسين."
+    },
+    "4": {
+      "1": "مرن وقادر على تنفيذ أعماله بشكل محدود في ظل ظروف العمل المختلفة",
+      "2": "مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة وبطلب دعم من الآخرين",
+      "3": "مرن وقادر على تنفيذ أعماله في ظل ظروف العمل المختلفة وبطلب دعم محدود من الآخرين",
+      "4": "مرن وقادر على تنفيذ أعماله فيظل ظروف العمل المختلفة دون دعم من الآخرين",
+      "5": "قادر على مواجهة المواقف التي تنطوي على مخاطر ويتخذ قراره بناء على الحكم المنطقي"
+    },
+    "5": {
+      "1": "يدعم المبادرات النوعية بشكل محدود",
+      "2": "يدعم ويشارك في المبادرات النوعية",
+      "3": "يدعم ويشارك في المبادرات النوعية، ويقيمها",
+      "4": "يدعم ويشارك في المبادرات النوعية ويقيمها، ويحفز الآخرين",
+      "5": "يدعم ويشارك في المبادرات النوعية ويقيمها، ويسعى لتطوره"
+    },
+    "6": {
+      "1": "يشارك في الإجراءات التربوي المتخذة في المدرسة تحقيق الانضباط المدرسي بشكل محدود",
+      "2": "يشارك في الإجراءات التربوية المتخذة في المدرسة تحقيق الانضباط المدرســــــــــي دون الرجوع لقواعد السلوك والمواظبة الطلاب المرحلة الدراسية التي يديرها",
+      "3": "يشارك في تطبيق قواعد السلوك والمواظبة وفق الضوابط المنظمة واتخاذ الإجراءات التربوية التي تحقق الانضباط المدرسي أحيانًا",
+      "4": "يشارك في تطبيق قواعد السلوك والمواظبة وفق الضوابط المنظمة واتخاذ الإجراءات التربوية التي تحقق الانضباط المدرسي ويقيمها بالمشاركة مع فرق العمل بالمدرسة.",
+      "5": "يشارك في تطبيق قواعد السلوك والمواظبة وفق الضوابط المنظمة واتخاذ الإجراءات التربوية التي تحقق الانضباط المدرسي ويقيمها ويطورها بالمشاركة مع فرق العمل بالمدرسة"
+    },
+    "7": {
+      "1": "يدير الموارد البشرية في المدرسة بشكل غير منتظم",
+      "2": "يوزع المهام بين أعضاء الهيئة التعليمي والإدارية في المدرسة بدون تخطيط",
+      "3": "يدير الموارد في المدرسة ويوزع المهام بين أعضاء الهيئة التعليمية والإدارية في المدرسة وفق خطة مسبقة",
+      "4": "يدير الموارد في المدرسة ويخطط لأعمال اللجان وفرق العمل ويوزع المهام بين أعضاء الهيئة التعليمي والإدارية في المدرسة",
+      "5": "يدير الموارد في المدرسة ويخطط الأعمال اللجان وفرق العمل ويوزع المهام بين أعضاء الهيئة التعليمية والإدارية في المدرسة بكفاءة وعدالة وموضوعية"
+    },
+    "8": {
+      "1": "يعد خطة للتطوير المهني لبعض منسوبي المدرسة",
+      "2": "يقيم احتياجات منسوبي المدرسة بشكل فعال",
+      "3": "يحدد مجالات التطوير المهني المناسبة الاحتياجات منسوبي المدرسة",
+      "4": "يساعد منسوبي المدرسة على وضع أهداف واضحة لتطوير الأداء المهني المستمر وفق احتياجاتهم",
+      "5": "وضع الخطط المناسبة لتحقيقها وتطبيقها من أجل تحسين أدائهم"
+    },
+    "9": {
+      "1": "يظهر الحد الأدنى في متابعة تقدم أداء منسوبي المدرسة",
+      "2": "يتابع تقدم الأداء دون استخدام أدوات تقيس مدى التقدم",
+      "3": "يتابع تقدم الأداء مع استخدام أدوات المتابعة بشكل غير منتظم",
+      "4": "يتابع تقدم الأداء مع استخدام منهجية واضحة لقياس مدى التقدم",
+      "5": "استخدام منهجية واضحة لقياس مدى تقدم مؤشرات الأداء مع تقديم توصيات واضحة لتحسين أداء منسوبي المدرسة"
+    },
+    "10": {
+      "1": "يدعم تنفيذ برامج التطوير المهني لبعض منسوبي المدرسة",
+      "2": "يدعم تنفيذ برامج التطوير المهني الجميع منسوبي المدرسة",
+      "3": "يدعم تنفيذ برامج التطوير المهني لمنسوبي المدرسة ويقيمها",
+      "4": "يقدم تغذية راجعة بناءة لمنسوبي المدرسة ويسهل عمليات توظيفها لتطوير أدائهم",
+      "5": "يقوم مجالات التطوير المهني ويقيس أثرها ويطورها"
+    },
+    "11": {
+      "1": "يقيم الأداء الوظيفي لمنسوبي المدرسة فقط دون عقد جلسات مراجعة ومناقشة مع منسوبي المدرسة",
+      "2": "يقيم الأداء الوظيفي لمنسوبي المدرسة دون الرجوع لمصادر التقييم",
+      "3": "يقيم الأداء الوظيفي لمنسوبي المدرسة مستندا على مصادر التقويم والشواهد المناسبة وجلسات النقاش",
+      "4": "يقيم الأداء الوظيفي لمنسوبي المدرسة مستندا على مصادر التقويم والشواهد المناسبة، وتصنيفهم وفقاً لمستويات الأداء",
+      "5": "يقيم الأداء الوظيفي لمنسوبي المدرسة مستندا على مصادر التقويم والشواهد المناسبة وتصنيفهم وفقاً لمستويات الأداء ويساعد في بناء الخطط اللازمة لتطويرهم"
+    },
+    "12": {
+      "1": "يشخص مستويات الطلاب ",
+      "2": "تشخيص مستويات جميع الطلاب باستخدام أسلوب واحد ",
+      "3": "يشرف دائماً على تشخيص مستويات الطلاب بأساليب متنوعة ",
+      "4": "يشرف دائماً على تشخيص مستويات الطلاب بأساليب متنوعة وتصنيف الطلاب وفقاً لنتائج التشخيص ",
+      "5": "يشرف دائماً على تشخيص مستويات الطلاب بأساليب متنوعة وتصنيفهم وفقاً لنتائج التشخيص وبناء خطة متكاملة لتعزيز المتميزين ومعالجة الأكثر ضعفاً "
+    },
+    "13": {
+      "1": "يسهم في تحسن مستوى أداء المدرسة بشكل محدود، ولا يقدم خطط علاجية بناء على نتائج التقويم المدرسي.",
+      "2": "يشارك في بناء خطة علاجية للفجوات التعليمية غير مكتملة وغير مبنية على نتائج التقويم المدرسي دون أن يظهر تحسن ملموس في مستوى الأداء.",
+      "3": "يشارك في بناء خطة علاجية للفجوات التعليمية بناءً على نتائج التقويم المدرسي دون أن يظهر تحسن ملموس في مستوى الأداء.",
+      "4": "يشارك في بناء خطة علاجية للفجوات التعليمية بناءً على نتائج التقويم المدرسي مع وجود تحسن في مستوى أداء المدرسة بنسبة تقل عن %5 للمدارس في مستوى الانطلاق و10 % للمدارس في مستوى التهيئة",
+      "5": "تصنيف المدرسة في مستوى أداء التميز أو المتقدم). إذا كانت المدرسة في مستوى الانطلاق تحقق المدرسة تقدماً في المعايير قياساً على المستوى السابق بنسبة 5%. إذا كانت المدرسة في مستوى التهيئة تحقق المدرسة تقدماً في المعايير قياساً على المستوى السابق بنسبة 10%"
+    },
+    "14": {
+      "1": "يعد الخطط المدرسية اللازمة بشكل محدود ",
+      "2": "يعد الخطط غير شاملة لمكونات الخطة ",
+      "3": "يعد الخطط المدرسية مكتملة وشاملة وفق منهجية علمية ",
+      "4": "يعد الخطط خطط مدرسية مكتملة وشاملة وفق منهجية علمية ويقيمها ",
+      "5": "يعد الخطط مكتملة وشاملة وفق منهجية علمية ويقيمها ويضع لها خطط بديلة "
+    },
+    "15": {
+      "1": "يتابع تنفيذ بعض برامج ومشاريع الخطط المدرسية ",
+      "2": "يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة ",
+      "3": "يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة وتقييمها ",
+      "4": "يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة وتقييمها وتنفذ الخطط البديلة ",
+      "5": "يتابع تنفيذ برامج ومشاريع الخطط المدرسية كاملة وتقييمها وتنفذ الخطط البديلة واجراء التحسينات اللازمة عليها "
+    },
+    "16": {
+      "1": "يهيئ الفرص والإمكانات الداعمة المشاركة الطلاب في الأنشطة",
+      "2": "يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب",
+      "3": "يهيئ الفرص والإمكانات الداعمة",
+      "4": "يهيئ الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية دائماً ويقيم تنفيذها ويطورها",
+      "5": "يشارك في تهيئة الفرص والإمكانات الداعمة لمشاركة الطلاب في الأنشطة الصفية وغير الصفية دائماً ويقيم تنفيذها ويطورها ويقدم تقارير للجهات المختصة"
+    },
+    "17": {
+      "1": "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة بصورة بشكل محدود",
+      "2": "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة، دون توظيفها المعتمدة في دعم علميات التعليم والتعلم",
+      "3": "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة توظيفها المعتمدة في دعم علميات التعليم والتعلم",
+      "4": "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة توظيفها المعتمدة في دعم علميات التعليم والتعلم ويلتزم بشروط استخدامها",
+      "5": "يستخدم المنصات الرقمية وتطبيقاتها المعتمدة، توظيفها المعتمدة في دعم علميات التعليم والتعلم ويلتزم بشروط استخدامها، ويوظف البدائل المتاحة"
+    },
+    "18": {
+      "1": "يتابع تعزيز السلوك الإيجابي للطلاب بشكل محدود",
+      "2": "يتابع تعزيز السلوك الإيجابي للطلاب بانتظام",
+      "3": "يشارك في الإشراف على تنفيذ البرامج والأنشطة التي تعزز السلوك الإيجابي للطلاب دون دعم",
+      "4": "يشارك فــــــي الإشراف على البرامج والأنشطة التـــــي تـعــــــزز السلوك الإيجابي للطلاب وتدعم الجوانب العقلية والجسمية والنفسية والروحية للطالب",
+      "5": "يشارك في الإشراف دائمـــا علـى البـرامج والأنشطة التي تعزز السلوك الإيجابي للطلاب وتدعم الجوانب العقلية والجسمية والنفسية والروحية للطالب ويستخدم طرائق إبداعية ومبتكرة"
+    },
+    "19": {
+      "1": "يهيئ بيئة مدرسية آمنة وجاذبة بشكل محدود",
+      "2": "يهيئ بيئة مدرسية آمنة وجاذبة بانتظام",
+      "3": "يهيئ ويشارك في توفير بيئة مدرسية آمنة وجاذبة.",
+      "4": "يهيئ ويشارك في توفير بيئة مدرسية آمنة وجاذبة معززة للتعليم والتعلم",
+      "5": "يهيئ ويشارك في توفير بيئة مدرسية آمنة وجاذبة معززة للتعليم والتعلم باستخدام أساليب إبداعية"
+    }
+  }
+}
+  </script>
+
+  <script>
+    // سيتم تحميل المعايير من البيانات المضمنة محلياً
+    let PRINCIPAL_CRITERIA = [];
+    let PRINCIPAL_CRITERIA_EXPL = {}; // { id: explanation }
+    let PRINCIPAL_CRITERIA_SCALES = {}; // { id: {1:desc,...,5:desc} }
+    /**
+     * تحميل معايير تقييم مدير المدرسة من البيانات المضمنة
+     */
+    async function loadPrincipalCriteria() {
+      try {
+        // قراءة البيانات من العنصر المضمن في HTML
+        const criteriaDataElement = document.getElementById('criteria-data');
+        if (!criteriaDataElement) {
+          throw new Error('عنصر بيانات المعايير غير موجود');
+        }
+        const data = JSON.parse(criteriaDataElement.textContent);
+
+        // المعايير الأساسية
+        if (data && Array.isArray(data.criteria)) {
+          PRINCIPAL_CRITERIA = data.criteria;
+        } else if (Array.isArray(data)) {
+          PRINCIPAL_CRITERIA = data;
+        } else {
+          console.error('تنسيق غير متوقع لمعايير المدير:', data);
+          return;
+        }
+
+        // تفسيرات العناصر (قد تأتي ككائن مفاتيحه أرقام/نصوص)
+        if (data && data.explanations && typeof data.explanations === 'object') {
+          PRINCIPAL_CRITERIA_EXPL = data.explanations;
+        } else {
+          PRINCIPAL_CRITERIA_EXPL = {};
+        }
+
+        // سلالم التقدير لكل عنصر (اختياري)
+if (data && data.scales && typeof data.scales === 'object') {
+  PRINCIPAL_CRITERIA_SCALES = data.scales;
+} else {
+  PRINCIPAL_CRITERIA_SCALES = {};
+}
+
+        // بعد تحميل المعايير: نبني الجدول ونحسب الدرجة
+        renderCriteriaTable();
+        computeOverallScore();
+      } catch (err) {
+        console.error('خطأ في تحميل معايير التقييم:', err);
+      }
+    }
+
+    function gregorianToHijri(date) {
+      var day = date.getDate();
+      var month = date.getMonth() + 1;
+      var year = date.getFullYear();
+
+      var jd = Math.floor((1461 * (year + 4800 + Math.floor((month - 14) / 12))) / 4) +
+               Math.floor((367 * (month - 2 - 12 * Math.floor((month - 14) / 12))) / 12) -
+               Math.floor((3 * Math.floor((year + 4900 + Math.floor((month - 14) / 12)) / 100)) / 4) +
+               day - 32075;
+
+      var l = jd - 1948440 + 10632;
+      var n = Math.floor((l - 1) / 10631);
+      l = l - 10631 * n + 354;
+      var j = (Math.floor((10985 - l) / 5316)) *
+              (Math.floor((50 * l) / 17719)) +
+              (Math.floor(l / 5670)) *
+              (Math.floor((43 * l) / 15238));
+      l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) -
+              (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+      var m = Math.floor((24 * l) / 709);
+      var d = l - Math.floor((709 * m) / 24);
+      var y = 30 * n + j - 30;
+
+      function pad2(v){ return (v < 10 ? "0" : "") + v; }
+      return pad2(d) + " / " + pad2(m) + " / " + y + " هـ";
+    }
+
+    function updateVerbalFromScore(value5) {
+      const hiddenTextInput = document.getElementById("overallText");
+      const viewTextSpan = document.getElementById("overallTextView");
+
+      let value = typeof value5 === "number" ? value5 :
+                  parseFloat(document.getElementById("overallScore5").value);
+
+      if (isNaN(value)) {
+        if (hiddenTextInput) hiddenTextInput.value = "";
+        if (viewTextSpan) viewTextSpan.textContent = "—";
+        return;
+      }
+
+      let v = Math.round(value);
+      if (v < 1) v = 1;
+      if (v > 5) v = 5;
+
+      let label = "";
+      switch (v) {
+        case 5: label = "مثالي"; break;
+        case 4: label = "تخطى التوقعات"; break;
+        case 3: label = "وافق التوقعات"; break;
+        case 2: label = "بحاجة إلى تطوير"; break;
+        case 1: label = "غير مرضي"; break;
+      }
+
+      if (hiddenTextInput) hiddenTextInput.value = label;
+      if (viewTextSpan) viewTextSpan.textContent = label;
+    }
+
+    function renderCriteriaTable() {
+      const tbody = document.getElementById("criteriaBody");
+      tbody.innerHTML = "";
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const rowIndex = index + 1;
+        const tr = document.createElement("tr");
+        tr.setAttribute("data-crit-id", crit.id);
+        tr.classList.add("criterion-row");
+
+        tr.innerHTML = `
+          <td class="criterion-number" data-crit-id="${crit.id}" style="cursor: pointer;">${rowIndex}</td>
+          <td class="text-start criterion-label" data-crit-id="${crit.id}">
+            ${crit.text}
+          </td>
+          <td>${crit.weight}</td>
+          ${[1,2,3,4,5].map(val => `
+            <td class="rating-cell">
+              <input type="radio"
+                     name="crit_${index}"
+                     value="${val}"
+                     style="transform: scale(0.9); cursor: pointer;">
+            </td>
+          `).join("")}
+          <td>
+            <input type="text"
+                   class="form-control form-control-sm text-center"
+                   id="critScore_${index}"
+                   readonly
+                   tabindex="-1">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const radios = document.querySelectorAll(`input[name="crit_${index}"]`);
+        const scoreInput = document.getElementById(`critScore_${index}`);
+
+        radios.forEach(radio => {
+          radio.addEventListener("change", () => {
+            scoreInput.value = radio.value;
+            computeOverallScore();
+          });
+        });
+
+        const labelCell = document.querySelector(
+          `.criterion-label[data-crit-id="${crit.id}"]`
+        );
+        if (labelCell) {
+          labelCell.style.cursor = "pointer";
+          labelCell.addEventListener("click", () => {
+            openCriterionHelp(crit);
+          });
+        }
+
+        const numberCell = document.querySelector(
+          `.criterion-number[data-crit-id="${crit.id}"]`
+        );
+        if (numberCell) {
+          numberCell.style.cursor = "pointer";
+          numberCell.addEventListener("click", () => {
+            openCriterionHelp(crit);
+          });
+        }
+      });
+    }
+
+
+
+    function computeOverallScore() {
+      let sumWeighted = 0;
+      let sumWeights = 0;
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const inp = document.getElementById(`critScore_${index}`);
+        if (!inp) return;
+        const v = parseFloat(inp.value);
+        if (!isNaN(v)) {
+          sumWeighted += v * crit.weight;
+          sumWeights += crit.weight;
+        }
+      });
+
+      const hiddenScore5 = document.getElementById("overallScore5");
+      const hiddenScore100 = document.getElementById("overallScore100");
+      const score5Display = document.getElementById("overallScore5Display");
+      const score100Display = document.getElementById("overallScore100Display");
+
+      if (!sumWeights) {
+        if (hiddenScore5) hiddenScore5.value = "";
+        if (hiddenScore100) hiddenScore100.value = "";
+        if (score5Display) score5Display.textContent = "—";
+        if (score100Display) score100Display.textContent = "—";
+        updateVerbalFromScore(NaN);
+        return;
+      }
+
+      const avg5 = sumWeighted / sumWeights;
+      const rounded5 = Math.round(avg5 * 10) / 10;
+      const score100 = Math.round(avg5 * 20);
+
+      if (hiddenScore5) hiddenScore5.value = rounded5.toFixed(1);
+      if (hiddenScore100) hiddenScore100.value = score100;
+
+      if (score5Display) score5Display.textContent = rounded5.toFixed(1);
+      if (score100Display) score100Display.textContent = score100.toString();
+
+      updateVerbalFromScore(rounded5);
+    }
+
+    function applyScoreToAll(v) {
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const radios = document.querySelectorAll(`input[name="crit_${index}"]`);
+        const scoreInput = document.getElementById(`critScore_${index}`);
+        let matched = false;
+
+        radios.forEach(radio => {
+          if (radio.value === String(v)) {
+            radio.checked = true;
+            matched = true;
+          }
+        });
+
+        if (scoreInput) {
+          scoreInput.value = matched ? String(v) : "";
+        }
+      });
+
+      computeOverallScore();
+    }
+
+    function resetAllScores() {
+      document.getElementById("applyAllScore").value = "";
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const radios = document.querySelectorAll(`input[name="crit_${index}"]`);
+        const scoreInput = document.getElementById(`critScore_${index}`);
+
+        radios.forEach(radio => { radio.checked = false; });
+        if (scoreInput) scoreInput.value = "";
+      });
+
+      const hiddenScore5 = document.getElementById("overallScore5");
+      const hiddenScore100 = document.getElementById("overallScore100");
+      const score5Display = document.getElementById("overallScore5Display");
+      const score100Display = document.getElementById("overallScore100Display");
+
+      if (hiddenScore5) hiddenScore5.value = "";
+      if (hiddenScore100) hiddenScore100.value = "";
+      if (score5Display) score5Display.textContent = "—";
+      if (score100Display) score100Display.textContent = "—";
+
+      updateVerbalFromScore(NaN);
+    }
+
+    // زر مسح البيانات المحفوظة + تفريغ جميع المدخلات
+    function clearSavedDataAndResetForm() {
+
+      // إزالة البيانات من localStorage
+      try {
+        localStorage.removeItem("principalEvalData");
+      } catch (e) {
+        console.warn("لم يتمكن النظام من إزالة البيانات من localStorage:", e);
+      }
+
+      // تفريغ الحقول النصية والنتائج
+      const idsToClear = [
+        "visitNo",
+        "schoolName",
+        "supervisorName",
+        "principalName",
+        "visitDate",
+        "overallScore5",
+        "overallScore100",
+        "overallText"
+      ];
+      idsToClear.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      // إعادة اختيار المرحلة إلى الافتراضي
+      const schoolStage = document.getElementById("schoolStage");
+      if (schoolStage) schoolStage.value = "";
+
+      // إعادة النوع إلى "بنين"
+      const genderSelect = document.getElementById("genderType");
+      if (genderSelect) genderSelect.value = "male";
+
+      // إعادة سطر الإدارة إلى القيمة الافتراضية
+      const eduAdminLine = document.getElementById("eduAdminLine");
+      if (eduAdminLine) {
+        eduAdminLine.value = "الإدارة العامة للتعليم بمنطقة الرياض";
+      }
+
+      // إعادة التاريخ الميلادي/الهجري
+      const datePicker = document.getElementById("visitDatePicker");
+      const hijriInput = document.getElementById("visitDate");
+      if (datePicker && hijriInput) {
+        datePicker.value = "";
+        hijriInput.value = "";
+      }
+
+      // تفريغ درجات المعايير والراديو + إعادة النتائج
+      resetAllScores();
+
+      // تحديث تسميات النوع
+      updateGenderLabels();
+
+      // حساب النتائج بعد التفريغ (لضمان تحديث العرض)
+      computeOverallScore();
+    }
+
+    function openEvalAlert(missing) {
+      const backdrop = document.getElementById("evalAlertBackdrop");
+      const list = document.getElementById("evalAlertList");
+      if (!backdrop || !list) return;
+
+      list.innerHTML = "";
+      missing.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `العنصر رقم (${item.index}) - ${item.text}`;
+        list.appendChild(li);
+      });
+
+      backdrop.style.display = "flex";
+    }
+
+    function closeEvalAlert() {
+      const backdrop = document.getElementById("evalAlertBackdrop");
+      if (backdrop) backdrop.style.display = "none";
+    }
+
+    function updateGenderLabels() {
+      const genderSelect = document.getElementById("genderType");
+      const supervisorLabel = document.getElementById("supervisorLabel");
+      const principalLabel = document.getElementById("principalLabel");
+      const value = genderSelect ? genderSelect.value : "male";
+
+      if (!supervisorLabel || !principalLabel) return;
+
+      if (value === "female") {
+        supervisorLabel.textContent = "اسم مشرفة الإدارة المدرسية";
+        principalLabel.textContent = "اسم مديرة المدرسة";
+      } else {
+        supervisorLabel.textContent = "اسم مشرف الإدارة المدرسية";
+        principalLabel.textContent = "اسم مدير المدرسة";
+      }
+    }
+
+    function validateAndSave(openPrint) {
+      const missing = [];
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const inp = document.getElementById(`critScore_${index}`);
+        const v = inp ? inp.value : "";
+        if (!v) {
+          missing.push({
+            index: index + 1,
+            text: crit.text
+          });
+        }
+      });
+
+      if (missing.length > 0) {
+        openEvalAlert(missing);
+        return;
+      }
+
+      computeOverallScore();
+
+      const genderSelect = document.getElementById("genderType");
+      const data = {
+        visitNo: document.getElementById("visitNo").value || "",
+        schoolName: document.getElementById("schoolName").value || "",
+        schoolStage: document.getElementById("schoolStage").value || "",
+        visitDate: document.getElementById("visitDate").value || "",
+        supervisorName: document.getElementById("supervisorName").value || "",
+        principalName: document.getElementById("principalName").value || "",
+        eduAdminLine: document.getElementById("eduAdminLine").value || "",
+        genderType: genderSelect ? genderSelect.value : "male",
+        overallScore5: document.getElementById("overallScore5").value || "",
+        overallScore100: document.getElementById("overallScore100").value || "",
+        overallText: document.getElementById("overallText").value || "",
+        criteria: PRINCIPAL_CRITERIA.map((crit, index) => {
+          const scoreInput = document.getElementById(`critScore_${index}`);
+          return {
+            id: crit.id,
+            text: crit.text,
+            weight: crit.weight,
+            score: scoreInput ? (scoreInput.value || "") : ""
+          };
+        })
+      };
+
+      try {
+        localStorage.setItem("principalEvalData", JSON.stringify(data));
+      } catch (e) {
+        console.warn("لم يتمكن النظام من حفظ البيانات في localStorage:", e);
+      }
+
+      if (openPrint) {
+        window.open("princ_eval_print.php", "_blank");
+      }
+    }
+
+function openClearConfirmModal() {
+  const backdrop = document.getElementById("clearConfirmBackdrop");
+  if (backdrop) {
+    backdrop.style.display = "flex";
+  }
+}
+
+function closeClearConfirm() {
+  const backdrop = document.getElementById("clearConfirmBackdrop");
+  if (backdrop) {
+    backdrop.style.display = "none";
+  }
+}
+
+function confirmClearSavedData() {
+  // إغلاق المودل أولاً
+  closeClearConfirm();
+  // تنفيذ عملية المسح الفعلية
+  clearSavedDataAndResetForm();
+}
+
+
+    // أزرار الواجهة:
+    function saveDataOnly() {
+      validateAndSave(false);
+    }
+
+    function saveAndPrint() {
+      // Validate all criteria are filled
+      const missing = [];
+
+      PRINCIPAL_CRITERIA.forEach((crit, index) => {
+        const inp = document.getElementById(`critScore_${index}`);
+        const v = inp ? inp.value : "";
+        if (!v) {
+          missing.push({
+            index: index + 1,
+            text: crit.text
+          });
+        }
+      });
+
+      if (missing.length > 0) {
+        openEvalAlert(missing);
+        return;
+      }
+
+      // Calculate final score
+      computeOverallScore();
+
+      // Collect all form data
+      const genderSelect = document.getElementById("genderType");
+      const data = {
+        visitNo: document.getElementById("visitNo").value || "",
+        schoolName: document.getElementById("schoolName").value || "",
+        schoolStage: document.getElementById("schoolStage").value || "",
+        visitDate: document.getElementById("visitDate").value || "",
+        supervisorName: document.getElementById("supervisorName").value || "",
+        principalName: document.getElementById("principalName").value || "",
+        eduAdminLine: document.getElementById("eduAdminLine").value || "",
+        genderType: genderSelect ? genderSelect.value : "male",
+        overallScore5: document.getElementById("overallScore5").value || "",
+        overallScore100: document.getElementById("overallScore100").value || "",
+        overallText: document.getElementById("overallText").value || "",
+        criteria: PRINCIPAL_CRITERIA.map((crit, index) => {
+          const scoreInput = document.getElementById(`critScore_${index}`);
+          const radios = document.querySelectorAll(`input[name="crit_${index}"]`);
+          let selectedRating = "";
+          radios.forEach(radio => {
+            if (radio.checked) {
+              selectedRating = radio.value;
+            }
+          });
+          return {
+            id: crit.id,
+            text: crit.text,
+            weight: crit.weight,
+            score: scoreInput ? (scoreInput.value || "") : "",
+            selectedRating: selectedRating
+          };
+        })
+      };
+
+      // Save to localStorage
+      try {
+        localStorage.setItem("principalEvalData", JSON.stringify(data));
+      } catch (e) {
+        console.warn("لم يتمكن النظام من حفظ البيانات في localStorage:", e);
+        alert("حدث خطأ أثناء حفظ البيانات. يرجى المحاولة مرة أخرى.");
+        return;
+      }
+
+      // Navigate to print page
+      window.location.href = "principal_eval_print.html";
+    }
+
+    // Keep old function for backward compatibility
+    function saveDataAndOpenPrint() {
+      saveAndPrint();
+    }
+
+    window.addEventListener("DOMContentLoaded", async function () {
+      await loadPrincipalCriteria();
+
+      const datePicker = document.getElementById("visitDatePicker");
+      const hijriInput = document.getElementById("visitDate");
+      if (datePicker && hijriInput) {
+        // تعيين تاريخ اليوم افتراضياً إذا لم يكن موجوداً
+        if (!datePicker.value) {
+          const today = new Date();
+          const yyyy = today.getFullYear();
+          const mm = String(today.getMonth() + 1).padStart(2, "0");
+          const dd = String(today.getDate()).padStart(2, "0");
+          datePicker.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        const updateHijri = () => {
+          if (!datePicker.value) {
+            hijriInput.value = "";
+            return;
+          }
+          const d = new Date(datePicker.value);
+          if (isNaN(d.getTime())) {
+            hijriInput.value = "";
+            return;
+          }
+          hijriInput.value = gregorianToHijri(d);
+        };
+
+        datePicker.addEventListener("change", updateHijri);
+        updateHijri();
+      }
+
+      const applyAllSelect = document.getElementById("applyAllScore");
+      if (applyAllSelect) {
+        applyAllSelect.addEventListener("change", () => {
+          const v = parseInt(applyAllSelect.value, 10);
+          if (!isNaN(v) && v >= 1 && v <= 5) {
+            applyScoreToAll(v);
+          }
+        });
+      }
+
+      const genderSelect = document.getElementById("genderType");
+      if (genderSelect) {
+        genderSelect.addEventListener("change", () => {
+          updateGenderLabels();
+        });
+      }
+
+      try {
+        const saved = localStorage.getItem("principalEvalData");
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data.visitNo) document.getElementById("visitNo").value = data.visitNo;
+          if (data.schoolName) document.getElementById("schoolName").value = data.schoolName;
+          if (data.schoolStage) document.getElementById("schoolStage").value = data.schoolStage;
+          if (data.visitDate && hijriInput) hijriInput.value = data.visitDate;
+          if (data.supervisorName) document.getElementById("supervisorName").value = data.supervisorName;
+          if (data.principalName) document.getElementById("principalName").value = data.principalName;
+          if (data.eduAdminLine && document.getElementById("eduAdminLine")) {
+            document.getElementById("eduAdminLine").value = data.eduAdminLine;
+          }
+          if (genderSelect && data.genderType) {
+            genderSelect.value = data.genderType;
+          }
+
+          if (Array.isArray(data.criteria)) {
+            data.criteria.forEach((c, index) => {
+              const scoreInput = document.getElementById(`critScore_${index}`);
+              const radios = document.querySelectorAll(`input[name="crit_${index}"]`);
+              if (scoreInput && c.score !== undefined && c.score !== "") {
+                scoreInput.value = c.score;
+                radios.forEach(r => {
+                  if (r.value === String(c.score)) r.checked = true;
+                });
+              }
+            });
+          }
+
+          if (data.overallScore5) document.getElementById("overallScore5").value = data.overallScore5;
+          if (data.overallScore100) document.getElementById("overallScore100").value = data.overallScore100;
+          if (data.overallText) document.getElementById("overallText").value = data.overallText;
+        }
+      } catch (e) {
+        console.warn("خطأ في قراءة بيانات سابقة من localStorage:", e);
+      }
+
+      updateGenderLabels();
+      computeOverallScore();
+    });
+  </script>
+
+
+
+</body></html>
